@@ -1,59 +1,192 @@
-# LLM Documentation Chatbot
+# LLM Doc Chatbot with Role-Based Access Control
 
-A sophisticated, enterprise-grade LLM-based system for generating high-quality documentation, user guides, LinkedIn posts, and marketing content with role-based access, multi-task orchestration, modern UI, and cross-platform deployment.
+## Overview
+
+A production-ready chatbot application with role-based access control (RBAC), featuring separate interfaces for end-users and technical teams. The system supports multiple user roles with granular permission management and comprehensive compliance/data privacy frameworks.
 
 ## Features
 
+### User Roles & Permissions
+
+- **End User**: Basic chatbot interaction
+- **Tester**: Testing capabilities and compliance viewing
+- **Developer**: Template management and format updates
+- **Program Manager**: Policy approval and compliance management
+- **Admin**: Full system access
+
 ### Core Features
-- **Multi-Role Support**: End Users, Program Managers, Developers, Testers, Documentation Writers
-- **Multiple Content Tasks**: Documentation, User Guides, LinkedIn Posts, Marketing Content
-- **Role-Based Access Control** with fine-grained permissions
-- **Intelligent Orchestrator** for smart request routing
-- **Modern Web UI** with React-based responsive interface
-- **REST API** with FastAPI and comprehensive documentation
 
-### Security & Compliance
-- **GDPR Compliance** with data privacy and user consent management
-- **ISO 27001** Information security management
-- **SOC 2 Type II** Security controls and monitoring
-- **HIPAA Ready** for healthcare data protection
-- **AES-256 Data Encryption** for sensitive data
-- **Complete Audit Logging** for activity tracking
+✅ JWT-based authentication with refresh tokens
+✅ Role-Based Access Control (RBAC)
+✅ Template management system
+✅ Compliance framework management
+✅ Data privacy policy configuration (GDPR, CCPA)
+✅ Audit logging
+✅ Responsive React UI
+✅ RESTful API with FastAPI
+✅ PostgreSQL database
 
-### Deployment
-- **Cross-Platform** support for Windows, macOS, Linux
-- **Single .exe Installation** for easy one-click setup
-- **Docker Support** for containerized deployment
-- **Auto-Updates** with built-in update mechanism
+## Architecture
 
-## Quick Start
+```
+llm-doc-chatbot/
+├── backend/
+│   ├── app.py                 # FastAPI application
+│   ├── config.py              # Configuration settings
+│   ├── database.py            # Database setup
+│   ├── auth/
+│   │   ├── roles.py           # Role definitions
+│   │   ├── permissions.py     # Permission checks
+│   │   └── jwt_handler.py     # JWT management
+│   ├── models/
+│   │   ├── user.py            # User model
+│   │   ├── template.py        # Template model
+│   │   └── compliance.py      # Compliance models
+│   └── routes/
+│       ├── auth.py            # Authentication endpoints
+│       ├── chatbot.py         # Chatbot endpoints
+│       ├── admin.py           # Admin endpoints
+│       └── compliance.py      # Compliance endpoints
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── EndUserChat.jsx        # User chat interface
+│   │   │   ├── AdminPanel.jsx         # Admin dashboard
+│   │   │   ├── ProtectedRoute.jsx     # Route protection
+│   │   │   └── RoleBasedAccess.jsx    # Component-level RBAC
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   └── Dashboard.jsx
+│   │   ├── store/
+│   │   │   └── authStore.js          # Zustand auth store
+│   │   ├── api/
+│   │   │   └── client.js             # Axios API client
+│   │   └── App.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── requirements.txt
+└── README.md
+```
 
-### Prerequisites
-- Python 3.9+
-- Node.js 16+
-- Docker (optional)
+## Setup & Installation
 
-### Demo Credentials
-- **Username**: admin
-- **Password**: admin123
+### Backend Setup
 
-## Supported Roles & Permissions
+1. **Create virtual environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\\Scripts\\activate
+   ```
 
-| Role | Documentation | User Guide | LinkedIn | Marketing |
-|------|---|---|---|---|
-| End User | ✓ | ✓ | ✗ | ✗ |
-| Developer | ✓ | ✓ | ✓ | ✗ |
-| Program Manager | ✗ | ✓ | ✓ | ✓ |
-| Tester | ✓ | ✓ | ✗ | ✗ |
-| Doc Writer | ✓ | ✓ | ✓ | ✓ |
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## Documentation
-- [Setup Guide](docs/SETUP.md)
-- [API Documentation](docs/API.md)
-- [Deployment Guide](docs/DEPLOYMENT.md)
-- [Compliance & Security](docs/COMPLIANCE.md)
-- [User Guide](docs/USER_GUIDE.md)
+3. **Setup database**
+   ```bash
+   # Create PostgreSQL database
+   createdb llm_chatbot
+   ```
 
-## License
+4. **Configure environment**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your settings
+   ```
 
-MIT License - See LICENSE file for details
+5. **Run backend**
+   ```bash
+   python -m backend.app
+   # Or using uvicorn directly:
+   uvicorn backend.app:app --reload
+   ```
+
+### Frontend Setup
+
+1. **Install dependencies**
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+2. **Run development server**
+   ```bash
+   npm run dev
+   ```
+
+3. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+## API Documentation
+
+### Authentication Endpoints
+
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/refresh` - Refresh access token
+
+### Chatbot Endpoints
+
+- `POST /api/chatbot/send-message` - Send message to chatbot
+- `GET /api/chatbot/history` - Get user's chat history
+
+### Admin Endpoints
+
+- `POST /api/admin/templates` - Create template
+- `GET /api/admin/templates` - List templates
+- `PUT /api/admin/templates/{id}` - Update template
+- `POST /api/admin/templates/{id}/approve` - Approve template
+
+### Compliance Endpoints
+
+- `POST /api/compliance/frameworks` - Create compliance framework
+- `GET /api/compliance/frameworks` - List frameworks
+- `POST /api/compliance/privacy-policies` - Create privacy policy
+- `GET /api/compliance/privacy-policies` - List policies
+- `GET /api/compliance/audit-logs` - Get audit logs
+
+## Security Features
+
+- **Password Hashing**: bcrypt password hashing
+- **JWT Tokens**: Access and refresh tokens with expiration
+- **RBAC**: Fine-grained role-based permissions
+- **CORS**: Configurable cross-origin resource sharing
+- **Audit Logging**: Track all administrative actions
+- **Data Encryption**: Configurable encryption for sensitive data
+- **GDPR/CCPA Compliance**: Built-in compliance frameworks
+
+## Deployment
+
+### Backend (Gunicorn + Nginx)
+
+```bash
+# Install gunicorn
+pip install gunicorn
+
+# Run with gunicorn
+gunicorn -w 4 -b 0.0.0.0:8000 backend.app:app
+```
+
+### Frontend (Docker)
+
+```dockerfile
+FROM node:18-alpine as build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+## Support
+
+For issues and support, please visit: https://github.com/rakdevops/llm-doc-chatbot/issues
